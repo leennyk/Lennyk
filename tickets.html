@@ -1,0 +1,1031 @@
+ <!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lenny Kravitz — Tickets · 2026 World Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Define globally early so inline onclick handlers work
+function openModal(date, venue, city, isVip){
+  var currentShowEl = document.getElementById('currentShowData');
+  currentShowEl.value = date + ' — ' + venue + ', ' + city;
+  document.getElementById('modalShowLabel').textContent = date + ' · ' + venue;
+  document.getElementById('modalTitle').textContent = isVip ? 'Book VIP Package' : 'Book Your Tickets';
+  document.getElementById('modalSubtitle').innerHTML = 'Fill in your details and Lenny\'s team will confirm your <strong>' + city + '</strong> booking within <strong>48 hours</strong>.';
+  if(isVip) document.getElementById('fType').value = 'VIP';
+  document.getElementById('formView').style.display = 'block';
+  document.getElementById('successView').classList.remove('show');
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Booking Request';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+</script>
+<style>
+:root {
+  --gold:#C9A84C; --gold-2:#E8C46A;
+  --blue:#0A84FF; --green:#30D158; --red:#FF453A; --orange:#FF9F0A;
+  --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"]{
+  --bg:#000; --bg-1:#0A0A0A; --bg-2:#111; --bg-3:#1C1C1E; --bg-4:#2C2C2E;
+  --border:rgba(255,255,255,0.08); --border-2:rgba(255,255,255,0.15);
+  --text:#FFF; --text-2:rgba(255,255,255,0.55); --text-3:rgba(255,255,255,0.28);
+  --glass:rgba(22,22,24,0.85); --blur:blur(24px) saturate(180%);
+  --sh:0 8px 32px rgba(0,0,0,0.6); --sh-lg:0 32px 80px rgba(0,0,0,0.8);
+}
+[data-theme="light"]{
+  --bg:#F2F2F7; --bg-1:#FFF; --bg-2:#F2F2F7; --bg-3:#E5E5EA; --bg-4:#D1D1D6;
+  --border:rgba(0,0,0,0.08); --border-2:rgba(0,0,0,0.16);
+  --text:#000; --text-2:rgba(0,0,0,0.55); --text-3:rgba(0,0,0,0.28);
+  --glass:rgba(245,245,247,0.88); --blur:blur(24px) saturate(180%);
+  --sh:0 8px 32px rgba(0,0,0,0.1); --sh-lg:0 32px 80px rgba(0,0,0,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;transition:background .4s,color .4s;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:0;}
+a{text-decoration:none;color:inherit;}
+@media(hover:none){.cursor-dot,.cursor-ring{display:none!important;}*{cursor:auto!important;}}
+button{cursor:pointer!important;}
+button.btn-tix,button.btn-vip,button.modal-close,button.btn-submit,button.theme-btn{pointer-events:all!important;position:relative;z-index:10;}
+
+/* ── CURSOR ── */
+.cursor-dot{position:fixed;z-index:9999;width:8px;height:8px;background:#fff;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+.cursor-ring{position:fixed;z-index:9998;width:32px;height:32px;border:1.5px solid rgba(255,255,255,0.35);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .2s;}
+body.hov .cursor-dot{width:14px;height:14px;background:var(--gold);}
+body.hov .cursor-ring{width:48px;height:48px;border-color:var(--gold);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;height:60px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-0.02em;}
+.nav-logo span{color:var(--gold);}
+.nav-back{display:flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;color:var(--text-2);cursor:none;transition:color .2s;}
+.nav-back:hover{color:var(--text);}
+.nav-back svg{width:15px;height:15px;}
+.nav-r{display:flex;align-items:center;gap:.6rem;}
+.theme-btn{width:34px;height:34px;border-radius:50%;background:var(--bg-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:none;color:var(--text-2);transition:background .2s,color .2s,transform .3s var(--spring);}
+.theme-btn:hover{background:var(--bg-4);color:var(--gold);transform:rotate(20deg);}
+.theme-btn svg{width:15px;height:15px;}
+
+/* ── HERO ── */
+.hero{padding:90px 5vw 3rem;text-align:center;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 65% 45% at 50% 0%,rgba(201,168,76,0.09),transparent 65%);pointer-events:none;}
+.hero-label{display:inline-flex;align-items:center;gap:.45rem;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;position:relative;z-index:1;}
+.hero-label::before{content:'';width:18px;height:1.5px;background:var(--gold);border-radius:2px;}
+.hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,6.5rem);letter-spacing:-0.04em;line-height:.92;color:var(--text);margin-bottom:1rem;overflow:hidden;position:relative;z-index:1;}
+.hero-title .ln{display:block;transform:translateY(110%);}
+.hero-title .gold{color:var(--gold);}
+.hero-sub{font-size:.95rem;font-weight:400;color:var(--text-2);line-height:1.6;max-width:420px;margin:0 auto 2.5rem;position:relative;z-index:1;opacity:0;}
+
+/* stats row */
+.stats-row{display:flex;align-items:stretch;justify-content:center;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.1rem 1.5rem;max-width:600px;margin:0 auto;gap:0;}
+.st-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:0 1.25rem;}
+.st-item+.st-item{border-left:1px solid var(--border);}
+.st-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-0.03em;color:var(--text);line-height:1;}
+.st-l{font-size:.62rem;font-weight:500;color:var(--text-3);letter-spacing:.04em;}
+
+/* ── SHOWS CONTAINER ── */
+.shows-outer{max-width:720px;margin:0 auto;padding:2.5rem 5vw 5rem;}
+
+/* region header */
+.region{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:.75rem;margin:2.5rem 0 .6rem;}
+.region::after{content:'';flex:1;height:1px;background:var(--border);}
+.region:first-child{margin-top:0;}
+
+/* show row */
+.show{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:1.25rem;padding:1.2rem 1.5rem;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:.6rem;cursor:none;position:relative;overflow:hidden;transition:border-color .25s,transform .3s var(--ease),box-shadow .3s;}
+.show::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(201,168,76,.05),transparent 55%);opacity:0;transition:opacity .25s;}
+.show:hover::before{opacity:1;}
+.show:hover{border-color:var(--border-2);transform:translateX(5px);box-shadow:var(--sh);}
+
+/* date */
+.show-date{text-align:center;}
+.sd-d{font-family:'Syne',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-0.03em;color:var(--gold);line-height:1;}
+.sd-m{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-top:.1rem;}
+
+/* info */
+.show-info{min-width:0;}
+.si-venue{font-size:.9rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.si-city{font-size:.75rem;font-weight:400;color:var(--text-3);margin-top:.2rem;}
+.si-tags{display:flex;gap:.35rem;margin-top:.45rem;flex-wrap:wrap;}
+.tag{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .55rem;border-radius:var(--r-pill);}
+.t-hot{background:rgba(255,159,10,.1);color:var(--orange);border:1px solid rgba(255,159,10,.2);}
+.t-new{background:rgba(48,209,88,.1);color:var(--green);border:1px solid rgba(48,209,88,.2);}
+.t-few{background:rgba(255,69,58,.1);color:var(--red);border:1px solid rgba(255,69,58,.2);}
+.t-vip{background:rgba(10,132,255,.1);color:var(--blue);border:1px solid rgba(10,132,255,.2);}
+
+/* action */
+.show-action{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0;}
+
+/* primary ticket btn */
+.btn-tix{display:inline-flex;align-items:center;gap:.35rem;background:var(--gold);color:#000;font-size:.76rem;font-weight:700;padding:.55rem 1.1rem;border-radius:var(--r-pill);border:none;cursor:none;white-space:nowrap;transition:background .2s,transform .25s var(--spring),box-shadow .25s;}
+.btn-tix svg{width:12px;height:12px;}
+.btn-tix:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.4);}
+
+/* vip btn */
+.btn-vip{display:inline-flex;align-items:center;gap:.35rem;background:transparent;color:var(--blue);font-size:.72rem;font-weight:700;padding:.45rem .9rem;border-radius:var(--r-pill);border:1px solid rgba(10,132,255,.3);cursor:none;white-space:nowrap;transition:background .2s,border-color .2s;}
+.btn-vip svg{width:12px;height:12px;}
+.btn-vip:hover{background:rgba(10,132,255,.1);border-color:var(--blue);}
+
+/* ── NOTICE ── */
+.notice{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-top:1.5rem;}
+.notice-ico{width:36px;height:36px;background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.2);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green);}
+.notice-ico svg{width:16px;height:16px;}
+.notice-title{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:.2rem;}
+.notice-desc{font-size:.72rem;color:var(--text-3);line-height:1.5;}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+
+/* ── MODAL CARD ── */
+.modal{background:var(--bg-1);border:1px solid var(--border-2);border-radius:var(--r-xl);padding:2.5rem;width:100%;max-width:480px;position:relative;transform:scale(0.94) translateY(20px);transition:transform .35s var(--spring);}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);}
+
+/* glass inner highlight */
+.modal::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent);}
+.modal::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07),transparent 65%);pointer-events:none;}
+
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;width:32px;height:32px;border-radius:50%;background:var(--bg-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:none;color:var(--text-2);transition:background .2s,color .2s;}
+.modal-close:hover{background:var(--bg-4);color:var(--text);}
+.modal-close svg{width:14px;height:14px;}
+
+.modal-show-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-pill);padding:.3rem .75rem;font-size:.65rem;font-weight:600;color:var(--gold);margin-bottom:1.25rem;}
+.modal-show-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;box-shadow:0 0 6px var(--gold);}
+
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-0.02em;color:var(--text);margin-bottom:.35rem;}
+.modal-subtitle{font-size:.8rem;color:var(--text-3);margin-bottom:1.75rem;line-height:1.5;}
+.modal-subtitle strong{color:var(--text-2);}
+
+/* form */
+.form-group{margin-bottom:1rem;}
+.form-label{display:block;font-size:.72rem;font-weight:600;color:var(--text-2);margin-bottom:.45rem;letter-spacing:.02em;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg-3);border:1px solid var(--border-2);border-radius:var(--r-md);padding:.85rem 1rem;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:400;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none;}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-3);}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:16px;padding-right:2.5rem;}
+[data-theme="light"] .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");}
+.form-textarea{resize:none;height:90px;line-height:1.55;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+
+.btn-submit{width:100%;background:var(--gold);color:#000;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;padding:1rem;border-radius:var(--r-pill);border:none;cursor:none;display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.5rem;transition:background .2s,transform .25s var(--spring),box-shadow .25s;}
+.btn-submit svg{width:16px;height:16px;}
+.btn-submit:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.45);}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* success state */
+.form-success{display:none;text-align:center;padding:1rem 0;}
+.form-success.show{display:block;}
+.success-ico{width:60px;height:60px;background:rgba(48,209,88,.12);border:1px solid rgba(48,209,88,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:var(--green);}
+.success-ico svg{width:26px;height:26px;}
+.success-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--text);margin-bottom:.5rem;}
+.success-desc{font-size:.85rem;color:var(--text-2);line-height:1.6;}
+.success-desc strong{color:var(--gold);}
+
+/* ── FAQ ── */
+.faq-outer{max-width:720px;margin:0 auto;padding:0 5vw 5rem;}
+.faq-heading{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-0.03em;color:var(--text);margin-bottom:1.5rem;text-align:center;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;cursor:none;font-size:.9rem;font-weight:600;color:var(--text-2);transition:color .2s;}
+.faq-q svg{width:17px;height:17px;flex-shrink:0;color:var(--text-3);transition:transform .3s var(--ease),color .2s;}
+.faq-item.open .faq-q{color:var(--text);}
+.faq-item.open .faq-q svg{transform:rotate(45deg);color:var(--gold);}
+.faq-a{font-size:.84rem;color:var(--text-3);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.1rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-1);border-top:1px solid var(--border);padding:1.75rem 5vw;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.foot-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;color:var(--text-3);}
+.foot-logo span{color:var(--gold);}
+.foot-copy{font-size:.68rem;color:var(--text-3);}
+.foot-back{display:flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:600;color:var(--text-3);cursor:none;transition:color .2s;}
+.foot-back svg{width:13px;height:13px;}
+.foot-back:hover{color:var(--gold);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);}
+
+@media(max-width:580px){
+  .show{grid-template-columns:52px 1fr;gap:1rem;}
+  .show-action{flex-direction:row;grid-column:1/-1;justify-content:flex-start;}
+  .sd-d{font-size:1.4rem;}
+  .stats-row{gap:0;padding:.9rem 1rem;}
+  .st-item{padding:0 .75rem;}
+  .st-n{font-size:1.2rem;}
+  .form-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;align-items:center;text-align:center;}
+
+  /* ── MODAL / FORM MOBILE ── */
+  .modal-overlay{padding:.75rem;align-items:flex-end;}
+  .modal{padding:1.5rem 1.25rem 1.75rem;border-radius:var(--r-xl) var(--r-xl) var(--r-md) var(--r-md);max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .modal-title{font-size:1.15rem;}
+  .modal-subtitle{font-size:.75rem;margin-bottom:1.25rem;}
+  .modal-show-tag{font-size:.62rem;}
+  .form-input,.form-select,.form-textarea{font-size:.85rem;padding:.75rem .85rem;}
+  .form-label{font-size:.68rem;}
+  .btn-submit{font-size:.84rem;padding:.88rem;margin-top:1.1rem;cursor:pointer!important;}
+  .modal-close{top:1rem;right:1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LK<span>.</span></div>
+  <a href="index.html" class="nav-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </a>
+  <div class="nav-r">
+    <button class="theme-btn" id="themeBtn">
+      <svg id="thIco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-label" id="hLabel">World Tour · 2026</div>
+  <h1 class="hero-title">
+    <span class="ln" id="hT1">Get Your</span>
+    <span class="ln gold" id="hT2">Tickets.</span>
+  </h1>
+  <p class="hero-sub" id="hSub">Select a show, fill in your details, and we'll get back to you to confirm your booking.</p>
+  <div class="stats-row reveal">
+    <div class="st-item"><div class="st-n">28</div><div class="st-l">Shows</div></div>
+    <div class="st-item"><div class="st-n">12</div><div class="st-l">Countries</div></div>
+    <div class="st-item"><div class="st-n">4</div><div class="st-l">Continents</div></div>
+    <div class="st-item"><div class="st-n">1M+</div><div class="st-l">Fans</div></div>
+  </div>
+</section>
+
+<!-- SHOWS -->
+<div class="shows-outer">
+
+  <!-- ── USA ── -->
+  <div class="region reveal">United States</div>
+
+  <div class="show reveal" data-show="May 16, 2026 — Ocean Casino Resort, Atlantic City, NJ">
+    <div class="show-date"><div class="sd-d">16</div><div class="sd-m">May</div></div>
+    <div class="show-info">
+      <div class="si-venue">Ocean Casino Resort</div>
+      <div class="si-city">Atlantic City, NJ</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('May 16, 2026','Ocean Casino Resort','Atlantic City, NJ',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal" data-show="May 22, 2026 — The Venue at Thunder Valley, Lincoln, CA">
+    <div class="show-date"><div class="sd-d">22</div><div class="sd-m">May</div></div>
+    <div class="show-info">
+      <div class="si-venue">The Venue at Thunder Valley</div>
+      <div class="si-city">Lincoln, CA</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('May 22, 2026','The Venue at Thunder Valley','Lincoln, CA',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">23</div><div class="sd-m">May</div></div>
+    <div class="show-info">
+      <div class="si-venue">Yaamava' Resort &amp; Casino</div>
+      <div class="si-city">Highland, CA</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('May 23, 2026','Yaamava\' Resort & Casino','Highland, CA',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── ITALY ── -->
+  <div class="region reveal">Italy</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">12</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Firenze Rocks Festival</div>
+      <div class="si-city">Florence, Italy</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jun 12, 2026','Firenze Rocks Festival','Florence, Italy',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── CROATIA ── -->
+  <div class="region reveal">Croatia</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">14</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Pula Arena</div>
+      <div class="si-city">Pula, Croatia</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jun 14, 2026','Pula Arena','Pula, Croatia',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jun 14, 2026','Pula Arena','Pula, Croatia',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SERBIA ── -->
+  <div class="region reveal">Serbia</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">17</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">USCE Park</div>
+      <div class="si-city">Belgrade, Serbia</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jun 17, 2026','USCE Park','Belgrade, Serbia',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jun 17, 2026','USCE Park','Belgrade, Serbia',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── AUSTRIA ── -->
+  <div class="region reveal">Austria</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">20</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Clam Live — Burg Clam</div>
+      <div class="si-city">Klam, Austria</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jun 20, 2026','Clam Live – Burg Clam','Klam, Austria',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── FRANCE ── -->
+  <div class="region reveal">France</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">23</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Printemps de Perouges</div>
+      <div class="si-city">Saint-Maurice-de-Rémens, France</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jun 23, 2026','Printemps de Perouges','Saint-Maurice-de-Rémens, France',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">24</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Festival de Nimes — Les Arenes de Nimes</div>
+      <div class="si-city">Nîmes, France</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jun 24, 2026','Festival de Nimes','Nîmes, France',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">04</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">La Nuit D'erdre Festival</div>
+      <div class="si-city">Nort-sur-Erdre, France</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 4, 2026','La Nuit D\'erdre Festival','Nort-sur-Erdre, France',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">05</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Chateau de Tilloloy</div>
+      <div class="si-city">Tilloloy, France</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 5, 2026','Chateau de Tilloloy','Tilloloy, France',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">11</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Arkea Arena</div>
+      <div class="si-city">Bordeaux, France</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Aug 11, 2026','Arkea Arena','Bordeaux, France',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Aug 11, 2026','Arkea Arena','Bordeaux, France',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SPAIN ── -->
+  <div class="region reveal">Spain</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">27</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Iberdrola Music Festival</div>
+      <div class="si-city">Madrid, Spain</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jun 27, 2026','Iberdrola Music Festival','Madrid, Spain',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jun 27, 2026','Iberdrola Music Festival','Madrid, Spain',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">29</div><div class="sd-m">Jun</div></div>
+    <div class="show-info">
+      <div class="si-venue">Starlite Festival</div>
+      <div class="si-city">Marbella, Spain</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jun 29, 2026','Starlite Festival','Marbella, Spain',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">01</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">ICÓNICA SANTALUCÍA Sevilla Fest</div>
+      <div class="si-city">Seville, Spain</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 1, 2026','ICÓNICA SANTALUCÍA Sevilla Fest','Seville, Spain',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── LUXEMBOURG ── -->
+  <div class="region reveal">Luxembourg</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">08</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Luxexpo Open-Air</div>
+      <div class="si-city">Luxembourg City, Luxembourg</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 8, 2026','Luxexpo Open-Air','Luxembourg City, Luxembourg',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── GERMANY ── -->
+  <div class="region reveal">Germany</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">10</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Jazz Open Stuttgart</div>
+      <div class="si-city">Stuttgart, Germany</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 10, 2026','Jazz Open Stuttgart','Stuttgart, Germany',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">27</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Uber Arena</div>
+      <div class="si-city">Berlin, Germany</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 27, 2026','Uber Arena','Berlin, Germany',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 27, 2026','Uber Arena','Berlin, Germany',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">29</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">LANXESS Arena</div>
+      <div class="si-city">Cologne, Germany</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 29, 2026','LANXESS Arena','Cologne, Germany',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 29, 2026','LANXESS Arena','Cologne, Germany',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── NETHERLANDS ── -->
+  <div class="region reveal">Netherlands</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">12</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Bospop Festival</div>
+      <div class="si-city">Weert, Netherlands</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Jul 12, 2026','Bospop Festival','Weert, Netherlands',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── POLAND ── -->
+  <div class="region reveal">Poland</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">16</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Ergo Arena</div>
+      <div class="si-city">Gdańsk, Poland</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 16, 2026','Ergo Arena','Gdańsk, Poland',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 16, 2026','Ergo Arena','Gdańsk, Poland',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── LITHUANIA ── -->
+  <div class="region reveal">Lithuania</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">18</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Zalgiris Arena</div>
+      <div class="si-city">Kaunas, Lithuania</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 18, 2026','Zalgiris Arena','Kaunas, Lithuania',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 18, 2026','Zalgiris Arena','Kaunas, Lithuania',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── ESTONIA ── -->
+  <div class="region reveal">Estonia</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">20</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Unibet Arena</div>
+      <div class="si-city">Tallinn, Estonia</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 20, 2026','Unibet Arena','Tallinn, Estonia',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 20, 2026','Unibet Arena','Tallinn, Estonia',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SWEDEN ── -->
+  <div class="region reveal">Sweden</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">24</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Avicii Arena</div>
+      <div class="si-city">Stockholm, Sweden</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 24, 2026','Avicii Arena','Stockholm, Sweden',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 24, 2026','Avicii Arena','Stockholm, Sweden',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SLOVAKIA ── -->
+  <div class="region reveal">Slovakia</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">31</div><div class="sd-m">Jul</div></div>
+    <div class="show-info">
+      <div class="si-venue">Tipos Arena</div>
+      <div class="si-city">Bratislava, Slovakia</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Jul 31, 2026','Tipos Arena','Bratislava, Slovakia',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Jul 31, 2026','Tipos Arena','Bratislava, Slovakia',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── HUNGARY ── -->
+  <div class="region reveal">Hungary</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">02</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Budapest Arena</div>
+      <div class="si-city">Budapest, Hungary</div>
+      <div class="si-tags"><span class="tag t-vip">VIP Available</span></div>
+    </div>
+    <div class="show-action">
+      <button class="btn-vip" onclick="openModal('Aug 2, 2026','Budapest Arena','Budapest, Hungary',true)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        VIP
+      </button>
+      <button class="btn-tix" onclick="openModal('Aug 2, 2026','Budapest Arena','Budapest, Hungary',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SWITZERLAND ── -->
+  <div class="region reveal">Switzerland</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">05</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Stars In Town Festival</div>
+      <div class="si-city">Schaffhausen, Switzerland</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Aug 5, 2026','Stars In Town Festival','Schaffhausen, Switzerland',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">06</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Lakelive Festival</div>
+      <div class="si-city">Biel, Switzerland</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Aug 6, 2026','Lakelive Festival','Biel, Switzerland',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── BELGIUM ── -->
+  <div class="region reveal">Belgium</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">08</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Lokerse Feesten</div>
+      <div class="si-city">Lokeren, Belgium</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Aug 8, 2026','Lokerse Feesten','Lokeren, Belgium',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- ── ENGLAND ── -->
+  <div class="region reveal">England</div>
+
+  <div class="show reveal">
+    <div class="show-date"><div class="sd-d">15</div><div class="sd-m">Aug</div></div>
+    <div class="show-info">
+      <div class="si-venue">Gunnersbury Park</div>
+      <div class="si-city">London, England</div>
+    </div>
+    <div class="show-action">
+      <button class="btn-tix" onclick="openModal('Aug 15, 2026','Gunnersbury Park','London, England',false)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><path d="M3 9h18"/><circle cx="9" cy="15" r="1"/></svg>
+        Tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice reveal">
+    <div class="notice-ico">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div>
+      <div class="notice-title">Official Requests Only</div>
+      <div class="notice-desc">All bookings are processed directly by Lenny's team. You'll receive a confirmation email within 48 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-outer">
+  <div class="faq-heading reveal">FAQ</div>
+  <div class="faq-item reveal">
+    <div class="faq-q">What happens after I submit the form? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+    <div class="faq-a">Lenny's team receives your request directly and will follow up via email within 48 hours to confirm your booking and provide payment details.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">Are VIP packages available for all shows? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+    <div class="faq-a">VIP packages — including meet &amp; greet and premium seating — are available for selected shows only. Shows with VIP options are clearly marked.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">What ID should I bring to the show? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+    <div class="faq-a">A valid government-issued photo ID matching the name on your booking. Digital tickets are accepted at all venues.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">What if a show is cancelled or rescheduled? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+    <div class="faq-a">In the event of cancellation, full refunds are issued automatically within 5–10 business days. Rescheduled shows honour existing bookings.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">LK<span>.</span></div>
+  <div class="foot-copy">© 2026 Lenny Kravitz · Official Tickets</div>
+  <a href="index.html" class="foot-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back to Portal
+  </a>
+</footer>
+
+<!-- ── BOOKING MODAL ── -->
+<input type="hidden" id="currentShowData" value=""/>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- form view -->
+    <div id="formView">
+      <div class="modal-show-tag">
+        <div class="modal-show-dot"></div>
+        <span id="modalShowLabel">May 16, 2026 — Atlantic City, NJ</span>
+      </div>
+      <div class="modal-title" id="modalTitle">Book Your Tickets</div>
+      <div class="modal-subtitle" id="modalSubtitle">Fill in your details and Lenny's team will confirm your booking within <strong>48 hours</strong>.</div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="fName" type="text" placeholder="Your full name" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="fEmail" type="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Number of Tickets</label>
+          <select class="form-select" id="fQty">
+            <option value="1">1 ticket</option>
+            <option value="2" selected>2 tickets</option>
+            <option value="3">3 tickets</option>
+            <option value="4">4 tickets</option>
+            <option value="5+">5+ tickets</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ticket Type</label>
+          <select class="form-select" id="fType">
+            <option value="General Admission">General Admission</option>
+            <option value="VIP">VIP Package</option>
+            <option value="Floor / Pit">Floor / Pit</option>
+            <option value="Seated">Seated</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address / City</label>
+        <input class="form-input" id="fAddress" type="text" placeholder="City, Country (for digital or physical delivery)" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message (optional)</label>
+        <textarea class="form-textarea" id="fMsg" placeholder="Any special requests or questions..."></textarea>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="sendRequest()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Booking Request
+      </button>
+    </div>
+
+    <!-- success view -->
+    <div class="form-success" id="successView">
+      <div class="success-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="success-title">Request Sent!</div>
+      <div class="success-desc">Your booking request for <strong id="successShow"></strong> has been sent to Lenny's team.<br/>Check your email — they'll confirm within 48 hours.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cd=document.getElementById('cDot'),cr=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+(function l(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(l);})();
+document.querySelectorAll('a,button,.show,.faq-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* ── THEME ── */
+let dark=true;
+const sunSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+const moonSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.getElementById('thIco').innerHTML=dark?sunSVG:moonSVG;
+});
+
+/* ── GSAP ANIMATIONS ── */
+gsap.registerPlugin(ScrollTrigger);
+gsap.set(['#hLabel','#hSub'],{opacity:0,y:16});
+gsap.timeline({delay:.2})
+  .to('#hT1',{y:'0%',duration:.9,ease:'power3.out'})
+  .to('#hT2',{y:'0%',duration:.9,ease:'power3.out'},'-=.65')
+  .to('#hLabel',{opacity:1,y:0,duration:.6,ease:'power2.out'},0.05)
+  .to('#hSub',{opacity:1,y:0,duration:.7,ease:'power2.out'},'-=.4');
+
+/* reveal on scroll */
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  gsap.to(el,{opacity:1,y:0,duration:.7,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none reverse'},
+    delay:(i%4)*.06});
+});
+
+/* show cards stagger */
+gsap.from('.show',{opacity:0,x:-20,stagger:.055,duration:.65,ease:'power3.out',
+  scrollTrigger:{trigger:'.shows-outer',start:'top 85%',toggleActions:'play none none reverse'}});
+
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+
+/* ── MODAL CLOSE & SEND ── */
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('modalOverlay'))closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function sendRequest(){
+  var currentShow = document.getElementById('currentShowData').value;
+  var name=document.getElementById('fName').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+  var address=document.getElementById('fAddress').value.trim();
+  var qty=document.getElementById('fQty').value;
+  var type=document.getElementById('fType').value;
+  var msg=document.getElementById('fMsg').value.trim();
+
+  if(!name||!email||!address){
+    [['fName',name],['fEmail',email],['fAddress',address]].forEach(function(pair){
+      var id=pair[0],val=pair[1];
+      if(!val){
+        var el=document.getElementById(id);
+        el.style.borderColor='var(--red)';
+        gsap.to(el,{x:6,duration:.07,repeat:5,yoyo:true,ease:'power1.inOut',onComplete:function(){el.style.borderColor='';gsap.set(el,{x:0});}});
+      }
+    });
+    return;
+  }
+
+  var btn=document.getElementById('submitBtn');
+  btn.disabled=true;
+  btn.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Sending...';
+
+  var subject=encodeURIComponent('Ticket Request — '+currentShow);
+  var body=encodeURIComponent(
+'New ticket booking request from the Private Access Portal:\n\nSHOW: '+currentShow+'\n---------------------------\nNAME:    '+name+'\nEMAIL:   '+email+'\nTICKETS: '+qty+' x '+type+'\nDELIVERY: '+address+'\nMESSAGE: '+(msg||'—')+'\n---------------------------\nSent via LK Private Portal'
+  );
+
+  window.location.href='mailto:itslennykravitzoficial@gmail.com?subject='+subject+'&body='+body;
+
+  setTimeout(function(){
+    document.getElementById('formView').style.display='none';
+    document.getElementById('successShow').textContent=currentShow;
+    document.getElementById('successView').classList.add('show');
+  },900);
+}
+</script>
+</body>
+</html>
